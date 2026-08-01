@@ -1,6 +1,7 @@
 import {Component} from '@angular/core';
 import {AdvantageType} from "./types/advantage.type";
 import {ProductType} from "./types/product.type";
+import {FormValuesType} from "./types/form-values.type";
 
 @Component({
   selector: 'app-root',
@@ -52,6 +53,12 @@ export class AppComponent {
     },
   ];
 
+  isMenuActive: boolean = false;
+
+  public activeMenu(): void {
+    this.isMenuActive = !this.isMenuActive;
+  }
+
   public openBurger(menuElement: HTMLElement): void {
     menuElement.classList.add('open');
   }
@@ -60,14 +67,14 @@ export class AppComponent {
     menuElement.classList.remove('open');
   }
 
-  public formValues = {
+  public formValues: FormValuesType = {
     productTitle: '',
     name: '',
     phone: ''
   }
 
   public phoneNumber: string = '+375(29) 368 - 98 - 68';
-  public instagramLink = 'https://www.instagram.com/';
+  public instagramLink: string = 'https://www.instagram.com/';
 
   public isPresentShow: boolean = true;
 

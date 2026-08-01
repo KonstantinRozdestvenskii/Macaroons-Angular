@@ -3,11 +3,11 @@
     <a href="#" class="logo">
       <img src="assets/images/logo.png" alt="Logo">
     </a>
-    <div class="burger" (click)="openBurger(menuElement)">
+    <div class="burger" (click)="activeMenu()">
       <img src="assets/images/menu-icons.png" alt="бургер-меню">
     </div>
-    <nav class="menu" #menuElement>
-      <div class="close" (click)="closeBurger(menuElement)">
+    <nav [class]="{menu: true, open: isMenuActive}" #menuElement>
+      <div class="close" (click)="activeMenu()">
         <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg"
              xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
              viewBox="0 0 492 492" style="enable-background:new 0 0 492 492;" xml:space="preserve">
