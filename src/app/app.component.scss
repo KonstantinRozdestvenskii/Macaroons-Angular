@@ -126,6 +126,8 @@
   position: relative;
   z-index: 2;
   right: 20px;
+  display: grid;
+  place-items: center;
 }
 
 .main-image img{
@@ -133,37 +135,20 @@
   z-index: 2;
 }
 
-.circle {
-  width: 400px;
-  height: 400px;
-  border: 1px solid transparent;
-  position: absolute;
-  border-radius: 50%;
-  top: calc(50% - 175px);
-  left: calc(50% - 175px);
-  z-index: 1;
-}
-
-.circle::after {
+.main-image::after,
+.main-image::before {
   content: '';
   position: absolute;
-  width: 100%;
-  height: 100%;
+  width: 400px;
+  height: 400px;
   border: 1px solid #821328;
   border-radius: 50%;
   z-index: 1;
   animation: pulse 3s infinite;
 }
 
-.circle::before {
-  content: '';
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  border: 1px solid #821328;
-  border-radius: 50%;
-  z-index: 1;
-  animation: pulse 2s 1s infinite;
+.main-image::after {
+  animation-delay: .5s;
 }
 
 .btn:hover {
@@ -547,12 +532,6 @@
   .container {
     padding: 0 15px;
   }
-}
-
-@media screen and (max-width: 1024px) {
-  .main-image {
-    right: 90px;
-  }
 
   .products-items {
     grid-template-columns: repeat(2, 1fr);
@@ -560,6 +539,12 @@
     grid-row-gap: 13px;
     max-width: 585px;
     margin: 0 auto;
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  .main-image {
+    right: 90px;
   }
 
   .information {
@@ -650,21 +635,32 @@
   }
 
   .main .container {
-    display: block;
+    flex-direction: column;
+    align-items: center;
   }
 
   .main-title {
     margin-bottom: 67px;
+    text-align: center;
   }
 
   .main-text {
     margin-bottom: 41px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+
+  .main-action {
+    margin: 0 auto;
+    width: 240px;
   }
 
   .main-image {
     position: relative;
-    bottom: 80px;
-    left: 165px;
+    top: 0;
+    left: 0;
+    padding: 70px 0;
     max-width: 529px;
   }
 
@@ -672,11 +668,10 @@
     max-width: 100%;
   }
 
-  .circle {
-    width: 300px;
-    height: 300px;
-    left: calc(50% - 125px);
-    top: calc(50% - 125px);
+  .main-image::before,
+  .main-image::after {
+    width: 350px;
+    height: 350px;
   }
 
   .information-image {
@@ -691,6 +686,7 @@
   .advantages {
     max-width: 490px;
     margin: 5px auto 0 auto;
+    justify-content: center
   }
 
   .advantage {
@@ -752,6 +748,7 @@
     max-width: 250px;
     margin-left: auto;
     margin-right: auto;
+    padding: 0;
   }
 
   .main-image img {
@@ -760,18 +757,14 @@
 
   .main-title {
     font-size: 31px;
-    text-align: center;
     margin-bottom: 30px;
     line-height: 40px;
   }
 
   .main-text {
     font-size: 16px;
-    text-align: center;
     line-height: 23px;
     margin-bottom: 37px;
-    margin-left: auto;
-    margin-right: auto;
   }
 
   .main-action {
@@ -779,12 +772,12 @@
     width: 240px;
   }
 
-  .circle {
+  .main-image::before,
+  .main-image::after {
     width: 200px;
     height: 200px;
-    top: 460px;
-    left: 84px;
   }
+
 
   .products {
     padding: 97px 0;
@@ -985,12 +978,6 @@
 }
 
 @media screen and (max-width: 321px) {
-  .circle {
-    width: 150px;
-    height: 150px;
-    top: 575px;
-    left: 75px;
-  }
 
   .advantage {
     margin: 0 auto 12px auto;
