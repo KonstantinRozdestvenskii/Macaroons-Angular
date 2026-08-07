@@ -1,0 +1,68 @@
+.advantage {
+  max-width: 220px;
+  margin-top: 80px;
+  text-align: center;
+}
+
+.advantage-number {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background-color: #821328;
+  text-align: center;
+  padding-top: 12px;
+  box-sizing: border-box;
+  font-size: 60px;
+  font-family: Gilroy-ExtraBold, sans-serif;
+  color: white;
+  transition: 1s;
+}
+
+.advantage:hover .advantage-number {
+  background-color: #eba8b1;
+  color: #821328;
+}
+
+.advantage-title {
+  font-size: 20px;
+  font-family: Gilroy-ExtraBold, sans-serif;
+  color: rgb(51, 25, 7);
+  line-height: 2.25;
+  margin-bottom: 2px;
+}
+
+.advantage-text {
+  font-size: 15px;
+  font-family: Gilroy-medium, sans-serif;
+  color: rgb(51, 25, 7);
+  line-height: 1.333;
+  max-width: 218px;
+}
+
+@media screen and (max-width: 768px) {
+
+  .advantage {
+    max-width: 165px;
+    margin-bottom: 38px;
+    margin-top: 0;
+  }
+
+  .advantage-title {
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+
+  .advantage-text {
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+}
+
+@media screen and (max-width: 321px) {
+
+  .advantage {
+    margin: 0 auto 12px auto;
+  }
+}

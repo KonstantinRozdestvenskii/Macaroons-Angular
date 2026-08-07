@@ -1,0 +1,21 @@
+<div class="product">
+  <div class="product-image">
+    <img src="assets/images/{{ product.image }}" alt="Макарун с малиной">
+  </div>
+  <div class="product-info">
+    <h3 class="product-title">
+      {{ product.title }}
+    </h3>
+    <div class="product-action">
+      <div class="product-price">
+        <p>1 шт.</p>
+        <p>{{ product.price | currency: 'RUB': 'руб.': '1.2-2': 'ru-RU' }}</p>
+      </div>
+      <button class="btn product-btn"
+              buttonBackground
+              [defaultBg]="'linear-gradient(90deg, rgb(113, 8, 30) 0%, rgb(215, 72, 92) 100%)'"
+              [hoverBg]="'linear-gradient(90deg, rgb(15, 8, 113) 0%, rgb(72, 101, 215) 100%)'"
+              (click)="addProductToCard()">Заказать</button>
+    </div>
+  </div>
+</div>

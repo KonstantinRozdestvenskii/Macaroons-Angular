@@ -38,7 +38,7 @@
     </nav>
 
     <div class="phone-number">
-      {{ phoneNumber }}
+      {{ phoneNumber | phoneNumber }}
     </div>
 
   </div>
@@ -54,7 +54,11 @@
         Побалуйте себя и своих близких самыми вкусными и ароматными домашними пироженками Macaroon!
       </p>
       <div class="main-action">
-        <button class="btn main-btn" (click)="scrollTo(productsElement)">Выбрать макарун</button>
+        <button class="btn main-btn" (click)="scrollTo(productsElement)"
+                buttonBackground
+                [defaultBg]="'linear-gradient(90deg, rgb(15, 8, 113) 0%, rgb(72, 101, 215) 100%)'"
+                [hoverBg]="'linear-gradient(90deg, rgb(113, 8, 30) 0%, rgb(215, 72, 92) 100%)'"
+        >Выбрать макарун</button>
       </div>
     </div>
 
@@ -83,17 +87,9 @@
     </div>
 
     <div class="advantages">
-      <div class="advantage" *ngFor="let advantage of advantages; let i = index">
-        <div class="advantage-number">
-          {{ i + 1 }}
-        </div>
-        <h3 class="advantage-title">
-          {{ advantage.title }}
-        </h3>
-        <p class="advantage-text">
-          {{ advantage.description }}
-        </p>
-      </div>
+
+      <advantage *ngFor="let advantage of advantages; let i = index" [advantage]="advantage" [index]="i"></advantage>
+
     </div>
 
   </div>
@@ -105,23 +101,9 @@
       Выберите свой макарун
     </h2>
     <div class="products-items">
-      <div class="product" *ngFor="let product of products">
-        <div class="product-image">
-          <img src="assets/images/{{ product.image }}" alt="Макарун с малиной">
-        </div>
-        <div class="product-info">
-          <h3 class="product-title">
-            {{ product.title }}
-          </h3>
-          <div class="product-action">
-            <div class="product-price">
-              <p>1 шт.</p>
-              <p>{{ product.price.toLocaleString('ru-Ru') }} руб.</p>
-            </div>
-            <button class="btn product-btn" (click)="addToCard(product, orderElement)">Заказать</button>
-          </div>
-        </div>
-      </div>
+
+      <product *ngFor="let product of products" [product]="product" (addToCardEvent)="addToCard($event, orderElement)"></product>
+
     </div>
   </div>
 </section>
@@ -153,7 +135,11 @@
           </h3>
           <input class="order-input" type="text" placeholder="Ваше имя" [(ngModel)]="formValues.name">
           <input class="order-input" type="tel" placeholder="+375 (__) ___ - __ - __" [(ngModel)]="formValues.phone">
-          <button class="btn order-btn" (click)="createOrder()">Оформить заказ</button>
+          <button class="btn order-btn"
+                  buttonBackground
+                  [defaultBg]="'linear-gradient(90deg, rgb(30, 8, 113) 0%, rgb(100, 101, 215) 100%)'"
+                  [hoverBg]="'linear-gradient(90deg, rgb(113, 8, 30) 0%, rgb(215, 72, 92) 100%)'"
+                  (click)="createOrder()">Оформить заказ</button>
         </div>
       </div>
     </div>
@@ -179,16 +165,17 @@
       </div>
     </a>
     <div class="phone-number">
-      {{ phoneNumber }}
+      {{ phoneNumber | phoneNumber }}
     </div>
   </div>
 </footer>
 
-<a href="#" [class]="{present: true, show: isPresentShow}">
-  <div class="present-text">
-    Оформите заказ и получите подарок!
+<a href="#" [class]="{cart: true, show: isPresentShow}">
+  <div class="cart-text">
+    {{ cartService.total | currency: 'RUB': 'руб.': '1.2-2': 'ru-RU' }}
   </div>
-  <div class="present-image">
-    <img src="assets/images/present.png" alt="Подарок">
+  <div class="cart-image">
+    <img src="assets/images/cart.png" alt="Подарок">
   </div>
+  <div [class]="'cart-count' + (isCartCountShow ? ' show' : '')">{{ cartService.count }}</div>
 </a>

@@ -1,14 +1,16 @@
-import {Component} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {AdvantageType} from "./types/advantage.type";
 import {ProductType} from "./types/product.type";
 import {FormValuesType} from "./types/form-values.type";
+import {ProductService} from "./services/product.service";
+import {CartService} from "./services/cart.service";
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
 })
-export class AppComponent {
+export class AppComponent implements OnInit {
   title = 'Macaroons-Angular';
 
   public advantages: AdvantageType[] = [
@@ -30,42 +32,9 @@ export class AppComponent {
     },
   ];
 
-  public products: ProductType[] = [
-    {
-      image: '1.png',
-      title: 'Макарун с малиной',
-      price: 1.70
-    },
-    {
-      image: '2.png',
-      title: 'Макарун с манго',
-      price: 1.70
-    },
-    {
-      image: '3.png',
-      title: 'Пирог с ванилью',
-      price: 1.70
-    },
-    {
-      image: '4.png',
-      title: 'Пирог с фисташками',
-      price: 1.70
-    },
-  ];
+  public products: ProductType[] = [];
 
-  isMenuActive: boolean = false;
-
-  public activeMenu(): void {
-    this.isMenuActive = !this.isMenuActive;
-  }
-
-  public openBurger(menuElement: HTMLElement): void {
-    menuElement.classList.add('open');
-  }
-
-  public closeBurger(menuElement: HTMLElement): void {
-    menuElement.classList.remove('open');
-  }
+  public isMenuActive: boolean = false;
 
   public formValues: FormValuesType = {
     productTitle: '',
@@ -73,10 +42,31 @@ export class AppComponent {
     phone: ''
   }
 
-  public phoneNumber: string = '+375(29) 368 - 98 - 68';
+  public phoneNumber: string = '375293689868';
   public instagramLink: string = 'https://www.instagram.com/';
 
   public isPresentShow: boolean = true;
+  public isCartCountShow: boolean = false;
+
+  constructor(private productService: ProductService, public cartService: CartService) {
+  }
+
+  ngOnInit() {
+
+    this.products = this.productService.getProducts();
+    this.showCardCount();
+
+  }
+
+  public activeMenu(): void {
+    this.isMenuActive = !this.isMenuActive;
+  }
+
+  public showCardCount(): void {
+    if (this.cartService.count > 0) {
+      this.isCartCountShow = true;
+    }
+  }
 
   public scrollTo(target: HTMLElement): void {
     target.scrollIntoView({ behavior: 'smooth' });
@@ -84,7 +74,9 @@ export class AppComponent {
 
   public addToCard(product: ProductType, target: HTMLElement): void {
     this.scrollTo(target);
+    this.showCardCount();
     this.formValues.productTitle = product.title.toUpperCase();
+    alert(product.title + 'добавлен в корзину!')
   }
 
   public createOrder(): void {

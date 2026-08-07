@@ -30,3 +30,19 @@
   font-family: Gilroy-ExtraBold;
   src: url('/assets/fonts/gilroy-extrabold.ttf');
 }
+
+.btn {
+  background: linear-gradient(90deg, rgb(113, 8, 30) 0%, rgb(215, 72, 92) 100%);
+  box-sizing: border-box;
+  border: none;
+  font-size: 18px;
+  font-family: Gilroy-bold, sans-serif;
+  color: rgb(255, 255, 255);
+  text-align: center;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  box-shadow: 0 5px 9px 1px rgba(130, 19, 40, 0.5);
+}
